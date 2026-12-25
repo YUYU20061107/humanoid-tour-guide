@@ -1,0 +1,14 @@
+{
+  "demo_success": true,
+  "demo_cost_m": 132.2,
+  "demo_replans": 1,
+  "demo_trajectory_nodes": 13,
+  "batch_trials": 200,
+  "batch_success_rate": 1.0,
+  "batch_mean_cost_m": 138.14,
+  "batch_total_replans": 284,
+  "plan_pairs": 72,
+  "plan_mean_ms": 0.0135,
+  "plan_max_ms": 0.0523,
+  "map_nodes": 9
+}

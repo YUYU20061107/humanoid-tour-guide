@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Humanoid Tour Guide: A Simulation-First Indoor Tour Guide System for Humanoid Robots"
+abstract: >-
+  A simulation-first, standard-library-only Python prototype of an indoor
+  tour guide system for humanoid robots: semantic indoor map, A* path
+  planning with obstacle replanning, a tour state machine, template/LLM
+  pluggable narration, and a speech I/O abstraction.
+authors:
+  - family-names: "Rao"
+    given-names: "Huangyu"
+    affiliation: "School of Remote Sensing Science and Technology, Sun Yat-sen University, Zhuhai, China"
+version: "0.1.0"
+date-released: "2026-12-26"
+license: AGPL-3.0-or-later
+keywords:
+  - humanoid robot
+  - indoor navigation
+  - semantic map
+  - tour guide
+  - A* planning
+  - embodied intelligence
