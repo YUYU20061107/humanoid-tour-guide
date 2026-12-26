@@ -42,10 +42,11 @@ def plan_path(smap, start, goal):
 
 def replan_avoiding(smap, start, goal, blocked_edges):
     """把障碍边临时封锁后重规划，返回 (PlanResult, 是否绕行成功)。"""
+    prior = set(smap.blocked)  # 持久封边（如施工封闭）不得被一次重规划清掉
     for a, b in blocked_edges:
         smap.block_edge(a, b)
     try:
         res = plan_path(smap, start, goal)
     finally:
-        smap.unblock_all()
+        smap.blocked = prior
     return res, res.ok

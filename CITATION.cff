@@ -12,7 +12,7 @@ authors:
     affiliation: "School of Remote Sensing Science and Technology, Sun Yat-sen University, Zhuhai, China"
 version: "0.1.0"
 date-released: "2026-12-26"
-license: AGPL-3.0-or-later
+license: AGPL-3.0-only
 keywords:
   - humanoid robot
   - indoor navigation

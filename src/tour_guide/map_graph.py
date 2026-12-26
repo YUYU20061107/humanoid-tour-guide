@@ -33,7 +33,9 @@ class SemanticMap:
             a, b = e["a"], e["b"]
             if a not in self.nodes or b not in self.nodes:
                 raise ValueError(f"edge references unknown node: {a}-{b}")
-            w = self._edge_cost(self.nodes[a], self.nodes[b], e.get("width_m", 2.0))
+            # cost_m 显式覆盖：跨层电梯边等平面坐标不可比的边直接给定等效代价
+            w = e["cost_m"] if "cost_m" in e else self._edge_cost(
+                self.nodes[a], self.nodes[b], e.get("width_m", 2.0))
             self.adj[a].append((b, w))
             self.adj[b].append((a, w))
 
@@ -53,6 +55,9 @@ class SemanticMap:
     def block_edge(self, a, b):
         self.blocked.add(frozenset((a, b)))
 
+    def unblock_edge(self, a, b):
+        self.blocked.discard(frozenset((a, b)))
+
     def unblock_all(self):
         self.blocked.clear()
 
@@ -61,6 +66,8 @@ class SemanticMap:
 
     def heuristic(self, a, b):
         na, nb = self.nodes[a], self.nodes[b]
+        if na.floor != nb.floor:
+            return 0.0  # 跨层边代价可被 cost_m 覆盖，平面距离不再保证可采纳
         return math.hypot(na.x - nb.x, na.y - nb.y)  # 可采纳：不含跨层惩罚
 
     def find_by_keyword(self, keyword):

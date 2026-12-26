@@ -83,6 +83,46 @@ def test_speech_stub_raises():
         pass
 
 
+def test_skipped_stop_is_not_success():
+    smap_ = smap()
+    for nb, _ in list(smap_.adj["lab_robot"]):
+        smap_.block_edge("lab_robot", nb)  # 展点孤立：跳点但流程走完
+    g = TourGuide(smap_, NarrationEngine(), TextSpeech())
+    log = g.run_tour(["lab_robot", "hall_display"])
+    assert log.completed and not log.success
+    assert log.skipped_stops == ["lab_robot"] and log.visited_stops == ["hall_display"]
+    assert log.returned_to_start
+
+
+def test_persistent_block_survives_replan():
+    smap_ = smap()
+    r0 = plan_path(smap_, "entrance", "lab_gis")
+    smap_.block_edge(r0.path[0], r0.path[1])  # 持久封边
+    r1, ok = replan_avoiding(smap_, "entrance", "lab_gis",
+                             [(r0.path[-2], r0.path[-1])])
+    assert frozenset((r0.path[0], r0.path[1])) in smap_.blocked  # 未被清掉
+    assert frozenset((r0.path[-2], r0.path[-1])) not in smap_.blocked  # 临时边已解除
+
+
+def test_return_failure_is_not_success():
+    smap_ = smap()
+    # 先到展点再封入口全部入边不可行（导览中途封边需外部钩子），
+    # 改测：入口孤立时出发即失败、跳点且返程判定如实
+    for nb, _ in list(smap_.adj["entrance"]):
+        smap_.block_edge("entrance", nb)
+    g = TourGuide(smap_, NarrationEngine(), TextSpeech())
+    log = g.run_tour(["hall_display"])
+    assert log.completed and not log.success and log.skipped_stops == ["hall_display"]
+
+
+def test_mid_route_discovery_counts_sunk_cost():
+    smap_ = smap()
+    g = TourGuide(smap_, NarrationEngine(), TextSpeech(), rng=random.Random(3))
+    log = g.run_tour(["roof_garden"], obstacle_prob=1.0, obstacle_discovery="mid")
+    assert log.success and log.replans >= 1 and log.total_cost_m > 0
+    assert log.trajectory[-1] == "entrance"
+
+
 if __name__ == "__main__":
     fns = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     failed = 0

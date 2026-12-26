@@ -1,0 +1,31 @@
+{
+  "stem": "E2_2",
+  "resolution_m": 0.1,
+  "origin_xy": [
+    -1.0,
+    16.65300000000002
+  ],
+  "x0": -1.0,
+  "y0": 16.65300000000002,
+  "width": 1275,
+  "height": 307,
+  "sealed_classes": [
+    "walls",
+    "doors",
+    "windows"
+  ],
+  "n_circulation_cells": 73520,
+  "n_room_components": 131,
+  "n_room_cells": 290940,
+  "n_seed_poses": 229,
+  "seed_recordings": [
+    "E2_2_0"
+  ],
+  "edited_utc": "2026-12-09T064657Z",
+  "circulation_source": "vector",
+  "circulation_vector_file": "E2_2_circulation_vector.geojson",
+  "n_vector_polygons": 6,
+  "n_vector_holes": 3,
+  "vector_area_m2": 712.6588,
+  "raster_area_m2": 735.2
+}

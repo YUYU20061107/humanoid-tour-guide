@@ -1,0 +1,143 @@
+{
+  "source": {
+    "dataset": "SlugTrails 1.1 (Head-inthe-Cloud/SlugTrails)",
+    "license": "CC BY 4.0",
+    "url": "https://huggingface.co/datasets/Head-inthe-Cloud/SlugTrails",
+    "subset_bytes": 459890,
+    "buildings_floors": "3 buildings / 6 floors (BE 0-2, E2 2-3, PS 2)",
+    "citation": "Cheng & Manduchi, SlugTrails (2026), arXiv:2609.19876"
+  },
+  "method": {
+    "raster_cell_m": 0.5,
+    "waypoint_spacing_m": 3.0,
+    "waypoint_min_clearance_m": 0.6,
+    "edge_rule": "line-of-sight within circulation polygon",
+    "stops": "door-segment clusters (2 m) snapped to circulation; proxy exhibits, no room names in source",
+    "vertical": "elevator nodes linked across BE floors with explicit cost_m=8.0 (per-floor frames)",
+    "entrance": "southernmost BE_0 door cluster (source has no entrance label)"
+  },
+  "floors": {
+    "BE_0": {
+      "stem": "BE_0",
+      "building": "BE",
+      "floor": 0,
+      "waypoints": 42,
+      "unconnected_nodes": 0,
+      "door_segments": 113,
+      "door_stops": 45,
+      "elevator_nodes": 2,
+      "stairs_nodes": 6,
+      "nodes": 95,
+      "edges": 231,
+      "components": 1,
+      "largest_component": 95
+    },
+    "BE_1": {
+      "stem": "BE_1",
+      "building": "BE",
+      "floor": 1,
+      "waypoints": 152,
+      "unconnected_nodes": 0,
+      "door_segments": 147,
+      "door_stops": 82,
+      "elevator_nodes": 2,
+      "stairs_nodes": 6,
+      "nodes": 242,
+      "edges": 634,
+      "components": 1,
+      "largest_component": 242
+    },
+    "BE_2": {
+      "stem": "BE_2",
+      "building": "BE",
+      "floor": 2,
+      "waypoints": 125,
+      "unconnected_nodes": 0,
+      "door_segments": 156,
+      "door_stops": 86,
+      "elevator_nodes": 2,
+      "stairs_nodes": 7,
+      "nodes": 220,
+      "edges": 529,
+      "components": 1,
+      "largest_component": 220
+    },
+    "E2_2": {
+      "stem": "E2_2",
+      "building": "E2",
+      "floor": 2,
+      "waypoints": 97,
+      "unconnected_nodes": 0,
+      "door_segments": 108,
+      "door_stops": 62,
+      "elevator_nodes": 1,
+      "stairs_nodes": 5,
+      "nodes": 165,
+      "edges": 416,
+      "components": 1,
+      "largest_component": 165
+    },
+    "E2_3": {
+      "stem": "E2_3",
+      "building": "E2",
+      "floor": 3,
+      "waypoints": 97,
+      "unconnected_nodes": 0,
+      "door_segments": 101,
+      "door_stops": 63,
+      "elevator_nodes": 1,
+      "stairs_nodes": 5,
+      "nodes": 166,
+      "edges": 417,
+      "components": 1,
+      "largest_component": 166
+    },
+    "PS_2": {
+      "stem": "PS_2",
+      "building": "PS",
+      "floor": 2,
+      "waypoints": 80,
+      "unconnected_nodes": 0,
+      "door_segments": 111,
+      "door_stops": 55,
+      "elevator_nodes": 1,
+      "stairs_nodes": 7,
+      "nodes": 143,
+      "edges": 438,
+      "components": 2,
+      "largest_component": 121
+    }
+  },
+  "be_graph": {
+    "nodes": 557,
+    "edges": 1402,
+    "vertical_elevator_edges": 8,
+    "exhibits": 212,
+    "reachable_exhibits": 212
+  },
+  "batch_no_obstacle": {
+    "trials": 200,
+    "obstacle_prob": 0.0,
+    "tour_success_rate": 1.0,
+    "stop_visit_rate": 1.0,
+    "mean_cost_m": 382.21,
+    "median_cost_m": 381.58,
+    "total_replans": 0
+  },
+  "batch_obstacle_0.4": {
+    "trials": 200,
+    "obstacle_prob": 0.4,
+    "tour_success_rate": 1.0,
+    "stop_visit_rate": 1.0,
+    "mean_cost_m": 372.62,
+    "median_cost_m": 360.09,
+    "total_replans": 382
+  },
+  "planning_sample": {
+    "pairs": 499,
+    "mean_ms": 1.8258,
+    "max_ms": 30.908,
+    "mean_cost_m": 67.41,
+    "mean_expanded": 203.3
+  }
+}

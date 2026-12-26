@@ -21,7 +21,7 @@ src/tour_guide/
   narration.py              NarrationEngine：模板讲解 + 可插拔 LLM + 地图检索问答
   speech.py                 SpeechIO 契约 / TextSpeech / StubASRTTS
 demo.py                     一键仿真导览 + 批量成功率实验，输出 results/
-tests/test_tour_guide.py    单元测试 10 项
+tests/test_tour_guide.py    单元测试 14 项
 results/                    metrics.json / demo_log.json / demo_run.txt（实跑产物）
 ```
 
@@ -33,11 +33,23 @@ results/                    metrics.json / demo_log.json / demo_run.txt（实跑
 
 注：以上为仿真语义地图上的软件层指标，不含真机定位、运动控制与人流避障的实测数据。
 
+## 真实平面图验证（SlugTrails，`results/real_data.json`）
+
+以公开数据集 SlugTrails 1.1（CC BY 4.0，3 栋校园建筑 6 层 CAD 平面图）的 maps 子集（约 0.46 MB，`data/real/slugtrails_maps/`，归属见 `data/real/ATTRIBUTION.md`）构建真实节点图：流通多边形栅格化布走廊路点、视线连边，门洞聚类作展点代理（源数据无房间名），电梯/楼梯聚类作垂直交通节点。六层单层 95–242 节点，五层单连通分量，PS 2 层 2 分量。BE 楼三层合并图 557 节点、1,402 边、212 个门洞展点全可达；200 次随机导览无障碍与障碍概率 0.4 下任务成功率、展点到访率均为 1.0（平均总等效距离 382.21 / 372.62 m，后者累计重规划 382 次）；499 组展点对规划平均 1.83 ms、最大 30.91 ms。派生图 `data/real_building_map.json`，脚本 `experiments/real_data.py`（缺数据时自动下载 maps 子集）。边界：展点为门洞代理、运动为图上仿真，非真机实测。
+
+## 失败模式压力实验（`results/failure_modes.json`）
+
+成功采用严格语义：全部展点实际到访且返回入口才记成功；跳点/返程失败只记流程完成（`completed`），不再冒充任务成功。在 BE 真实图（557 节点、1,402 边）上每条件 200 次同种子配对导览：单边受阻出发前发现与走到边前才发现（p=0.4）严格成功率均为 1.0，后者平均代价 370.9 m 高于前者 368.9 m（已付路程不退）；整场持续随机封边 100 条（占边数 7.1%）仍 1.0、封 200 条（14.3%）降至 0.990——走廊图对随机封闭高度冗余。真正的脆弱点是结构割：8 条跨层电梯边全封（电梯停运、楼梯未做跨层配对）严格成功率跌至 0.005、展点到访率 0.205、每场平均跳过 2.65 点；首个展点被孤立时严格成功率 0、到访率 0.701。两情形下流程完成率仍为 1.0，即状态机不崩溃但任务实质失败——这正是旧成功语义掩盖的部分。脚本 `experiments/failure_modes.py`。
+
 ## 运行方式
 
 ```bash
 python3 demo.py                                  # 仿真导览 + 批量实验，刷新 results/
-python3 -m pytest tests/test_tour_guide.py -q    # 单元测试（10 项）
+python3 experiments/real_data.py                 # 真实平面图验证，刷新 results/real_data.json
+python3 experiments/failure_modes.py            # 失败模式压力实验，刷新 results/failure_modes.json
+python3 make_figures.py                         # 由 results/ 实跑数据生成 figures/failure_modes.png
+python3 build_manuscript.py                      # 由 manuscript.md 再生 manuscript.docx/pdf（需 python-docx + LibreOffice）
+python3 -m pytest tests/test_tour_guide.py -q    # 单元测试（14 项）
 ```
 
 无第三方依赖，Python 3.10+ 即可。

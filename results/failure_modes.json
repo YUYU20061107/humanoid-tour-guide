@@ -1,0 +1,133 @@
+{
+  "graph": {
+    "nodes": 557,
+    "edges": 1402,
+    "exhibits": 212,
+    "vertical_edges": 8,
+    "entrance": "BE_0_door34"
+  },
+  "success_definition": "strict: all stops visited AND returned to entrance; completed: flow finished without exception (skips allowed)",
+  "conditions": [
+    {
+      "condition": "baseline_no_obstacle",
+      "trials": 200,
+      "strict_success_rate": 1.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 1.0,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0,
+      "mean_cost_m": 365.62,
+      "total_replans": 0
+    },
+    {
+      "condition": "single_edge_pre_p0.4",
+      "trials": 200,
+      "strict_success_rate": 1.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 1.0,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0,
+      "mean_cost_m": 368.89,
+      "total_replans": 346
+    },
+    {
+      "condition": "single_edge_mid_p0.4",
+      "trials": 200,
+      "strict_success_rate": 1.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 1.0,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0,
+      "mean_cost_m": 370.95,
+      "total_replans": 346
+    },
+    {
+      "condition": "single_edge_mid_p1.0",
+      "trials": 200,
+      "strict_success_rate": 1.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 1.0,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0,
+      "mean_cost_m": 378.81,
+      "total_replans": 868
+    },
+    {
+      "condition": "persistent_5_edges",
+      "trials": 200,
+      "strict_success_rate": 1.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 1.0,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0,
+      "mean_cost_m": 365.8,
+      "total_replans": 0
+    },
+    {
+      "condition": "persistent_20_edges",
+      "trials": 200,
+      "strict_success_rate": 1.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 1.0,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0,
+      "mean_cost_m": 366.66,
+      "total_replans": 0
+    },
+    {
+      "condition": "persistent_50_edges",
+      "trials": 200,
+      "strict_success_rate": 1.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 1.0,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0,
+      "mean_cost_m": 368.89,
+      "total_replans": 0
+    },
+    {
+      "condition": "persistent_100_edges",
+      "trials": 200,
+      "strict_success_rate": 1.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 1.0,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0,
+      "mean_cost_m": 374.19,
+      "total_replans": 0
+    },
+    {
+      "condition": "persistent_200_edges",
+      "trials": 200,
+      "strict_success_rate": 0.99,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 0.997,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 0.01,
+      "mean_cost_m": 390.61,
+      "total_replans": 0
+    },
+    {
+      "condition": "elevator_outage_all_vertical",
+      "trials": 200,
+      "strict_success_rate": 0.005,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 0.2051,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 2.655,
+      "mean_cost_m": 118.59,
+      "total_replans": 0
+    },
+    {
+      "condition": "first_stop_isolated",
+      "trials": 200,
+      "strict_success_rate": 0.0,
+      "completed_rate": 1.0,
+      "stop_visit_rate": 0.7006,
+      "return_rate": 1.0,
+      "mean_skipped_per_tour": 1,
+      "mean_cost_m": 302.56,
+      "total_replans": 0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "stem": "E2_2",
+  "building": "E2",
+  "floor": "2",
+  "recordings": [
+    "E2_2_0"
+  ],
+  "coordinate_frame": "Plan-view meters; +x/+y match gt_aligned_* SE(2) translation. Same frame as recordings/<id>/gt_aligned_device/ (and gt_aligned_camera/).",
+  "files": [
+    "circulation.npz",
+    "circulation_meta.json",
+    "circulation_preview.png",
+    "circulation_vector.geojson",
+    "columns.csv",
+    "doors.csv",
+    "elevators.csv",
+    "flor_other.csv",
+    "half_walls.csv",
+    "outline.json",
+    "stairs.csv",
+    "wall_column_elevator.csv",
+    "wall_column_elevator_meta.json",
+    "walls.csv",
+    "windows.csv"
+  ]
+}
