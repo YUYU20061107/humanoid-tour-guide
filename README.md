@@ -54,7 +54,12 @@ python3 -m pytest tests/test_tour_guide.py -q    # 单元测试（14 项）
 
 无第三方依赖，Python 3.10+ 即可。
 
-## 预印本稿件
+## Preprint / 预印本
+
+**A Simulation-First Indoor Tour-Guide System for Humanoid Robots: Semantic Map, State Machine, and Pluggable Narration** — Huangyu Rao, Preprints.org, posted 2026-12-29.
+
+- DOI: [10.20944/preprints202612.3250.v1](https://doi.org/10.20944/preprints202612.3250.v1)
+- Public page: https://www.preprints.org/manuscript/202612.3250
 
 `manuscript.md` 为配套预印本稿件（单作者，含 18 条参考文献、实验结果表与 AI 协助披露），数字与上节一致，均来自 `results/metrics.json` 实跑产物。
 
